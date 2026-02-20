@@ -1,0 +1,15 @@
+{
+  "name": "aws-serverless",
+  "version": "1.0.0",
+  "description": "Build and deploy serverless applications with AWS Lambda, SAM, API Gateway, EventBridge, and Step Functions",
+  "author": {
+    "name": "Gunnar Grosch",
+    "url": "https://gunnargrosch.com"
+  },
+  "repository": "https://github.com/gunnargrosch/aws-serverless-plugin",
+  "homepage": "https://github.com/gunnargrosch/aws-serverless-plugin",
+  "license": "MIT",
+  "keywords": ["serverless", "lambda", "sam", "api-gateway", "eventbridge", "step-functions", "dynamodb"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
