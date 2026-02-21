@@ -157,14 +157,16 @@ Lambda Managed Instances run your function on dedicated EC2 instances from your 
 
 **Cost model:** EC2 instance cost + 15% premium + $0.20 per million requests. Compatible with existing EC2 Savings Plans. GPU instances are not supported.
 
-**Configure in SAM template:**
+**Configure via AWS CLI** (SAM template support may vary — check latest CloudFormation docs):
 
-```yaml
-MyFunction:
-  Type: AWS::Serverless::Function
-  Properties:
-    ManagedInstanceConfig:
-      TargetUtilization: CPU    # Scale based on CPU utilization
+```bash
+aws lambda create-function \
+  --function-name my-function \
+  --runtime python3.12 \
+  --handler app.handler \
+  --role arn:aws:iam::123456789012:role/my-role \
+  --code S3Bucket=my-bucket,S3Key=my-code.zip \
+  --compute-config '{"Mode": "ManagedInstances"}'
 ```
 
 **Thread safety requirement:** Because multiple requests execute concurrently in the same environment, any module-level state must be read-only after initialization. Use connection pools designed for concurrent access (e.g., psycopg3 AsyncConnectionPool, SQLAlchemy async pools).
@@ -314,7 +316,7 @@ Use `esm_optimize` to get source-specific recommendations. General guidelines:
 
 | Source | Key Tuning Parameters |
 | -------- | ---------------------- |
-| DynamoDB Streams | `BatchSize` (1-1000), `ParallelizationFactor` (1-10) |
+| DynamoDB Streams | `BatchSize` (1-10000), `ParallelizationFactor` (1-10) |
 | Kinesis | `BatchSize` (1-10000), `ParallelizationFactor` (1-10), `TumblingWindowInSeconds` |
 | SQS | `BatchSize` (1-10000), `MaximumConcurrency`, `MaximumBatchingWindowInSeconds` |
 | Kafka/MSK | `BatchSize` (1-10000), `MaximumBatchingWindowInSeconds` |

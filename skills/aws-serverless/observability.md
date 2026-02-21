@@ -165,11 +165,7 @@ export const handler = async (event: any, context: any) => {
 - **Metadata** — non-indexed data attached to a segment for debugging context
 - **`captureAWSv3Client`** — automatically traces all AWS SDK calls (DynamoDB, S3, SQS, etc.) without manual subsegments
 - **Subsegments** — wrap custom logic blocks to measure their duration separately
-- **Cold start annotation** — add `ColdStart: true/false` as an annotation so you can filter X-Ray traces by cold start status and measure cold start impact on latency separately from warm invocations:
-
-```python
-tracer.put_annotation(key="ColdStart", value=tracer.provider.is_cold_start)
-```
+- **Cold start annotation** — add `ColdStart: true/false` as an annotation so you can filter X-Ray traces by cold start status and measure cold start impact on latency separately from warm invocations. Use the `capture_cold_start_metric=True` option on `@metrics.log_metrics` to track cold starts automatically via EMF metrics.
 
 **Sampling rules:** X-Ray defaults to 1 request/second reservoir + 5% of additional requests. For high-throughput functions, this is usually sufficient. Lower the percentage if tracing costs are a concern. Configure custom rules via the X-Ray console or API.
 

@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] - 2026-02-21
+
+### Fixed
+
+- Burst scaling rate: corrected from 500 to 1,000 new executions per 10 seconds (SKILL.md)
+- DynamoDB Streams ESM max BatchSize: corrected from 1,000 to 10,000 (event-sources.md, optimization.md)
+- EventBridge event detail max size: corrected from 256 KB to 1 MB (event-driven-architecture.md)
+- Removed broken `tracer.provider.is_cold_start` code example that throws AttributeError at runtime (observability.md)
+- Python SQS batch processor: replaced deprecated `@batch_processor` decorator with `process_partial_response` (event-sources.md)
+- TypeScript SQS batch processor: replaced deprecated `BatchProcessorSync`/`processPartialResponseSync` with async `BatchProcessor`/`processPartialResponse` (event-sources.md)
+- Kafka Consumer import path: corrected from `utilities.kafka_consumer` to `utilities.kafka` (event-sources.md)
+- Step Functions integration pattern: corrected `.sync:2` ARN suffix to `.sync` (orchestration-and-workflows.md)
+- Lambda Managed Instances: replaced invalid `ManagedInstanceConfig.TargetUtilization: CPU` SAM snippet with CLI example (optimization.md)
+
 ## [1.0.0] - 2026-02-20
 
 ### Added

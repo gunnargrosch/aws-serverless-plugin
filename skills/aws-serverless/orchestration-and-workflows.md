@@ -362,7 +362,7 @@ JSONata is the modern, preferred way to reference and transform data in ASL. It 
 | Pattern | ARN suffix | Behaviour |
 | --------- | ----------- | ----------- |
 | **Request Response** | *(none)* | Call service, proceed after HTTP 200 |
-| **Run a Job** | `.sync:2` | Call service, wait for job completion |
+| **Run a Job** | `.sync` | Call service, wait for job completion |
 | **Wait for Callback** | `.waitForTaskToken` | Pass `$$.Task.Token`, pause until `SendTaskSuccess`/`SendTaskFailure` |
 
 **Wait for Callback** is the human-in-the-loop pattern: pass the task token to an external system (email, Slack, ticketing), call `sfn:SendTaskSuccess` with the token when approved.

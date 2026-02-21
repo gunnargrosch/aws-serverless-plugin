@@ -90,15 +90,6 @@ To disable the hook, run `/hooks` in Claude Code and toggle it off. If the hook 
    /plugin install aws-serverless@gunnargrosch-plugins
    ```
 
-### Install from Local Path
-
-Clone the repository and install directly:
-
-```bash
-git clone https://github.com/gunnargrosch/aws-serverless-plugin.git
-/install-plugin /path/to/aws-serverless-plugin
-```
-
 ## What's Included
 
 This plugin bundles two things:

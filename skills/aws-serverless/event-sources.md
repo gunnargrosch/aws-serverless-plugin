@@ -17,7 +17,7 @@ Event Source Mappings use a Lambda-managed poller that reads from the source, ba
 **Key configuration:**
 
 - `StartingPosition`: `LATEST` for new records only, `TRIM_HORIZON` for all
-- `BatchSize`: 1-1000 (default 100)
+- `BatchSize`: 1-10000 (default 100)
 - `ParallelizationFactor`: 1-10 (default 1, increase for throughput)
 - `BisectBatchOnFunctionError`: Enable to isolate poison records
 - `MaximumRetryAttempts`: Set to prevent infinite retries (default unlimited)
@@ -69,7 +69,7 @@ Event Source Mappings use a Lambda-managed poller that reads from the source, ba
 ```python
 from aws_lambda_powertools import Logger
 from aws_lambda_powertools.utilities.batch import (
-    BatchProcessor, EventType, batch_processor,
+    BatchProcessor, EventType, process_partial_response,
 )
 from aws_lambda_powertools.utilities.data_classes.sqs_event import SQSRecord
 
@@ -83,35 +83,34 @@ def process_record(record: SQSRecord):
     return {"orderId": body["orderId"], "status": "processed"}
 
 @logger.inject_lambda_context
-@batch_processor(record_handler=process_record, processor=processor)
 def handler(event, context):
-    return processor.response()
+    return process_partial_response(
+        event=event, record_handler=process_record, processor=processor, context=context,
+    )
 ```
 
 **TypeScript SQS batch processor:**
 
 ```typescript
 import {
-  BatchProcessorSync,
+  BatchProcessor,
   EventType,
-  processPartialResponseSync,
+  processPartialResponse,
 } from '@aws-lambda-powertools/batch';
 import { Logger } from '@aws-lambda-powertools/logger';
 import type { SQSHandler, SQSRecord } from 'aws-lambda';
 
-const processor = new BatchProcessorSync(EventType.SQS);
+const processor = new BatchProcessor(EventType.SQS);
 const logger = new Logger();
 
-const recordHandler = (record: SQSRecord): void => {
+const recordHandler = async (record: SQSRecord): Promise<void> => {
   const body = JSON.parse(record.body);
   logger.info('Processing order', { orderId: body.orderId });
 };
 
 export const handler: SQSHandler = async (event, context) =>
-  processPartialResponseSync(event, recordHandler, processor, { context });
+  processPartialResponse(event, recordHandler, processor, { context });
 ```
-
-For async record handlers, use `BatchProcessor` + `processPartialResponse` instead of the sync variants.
 
 Both examples require `FunctionResponseTypes: ["ReportBatchItemFailures"]` in the ESM configuration.
 
@@ -147,8 +146,7 @@ Both examples require `FunctionResponseTypes: ["ReportBatchItemFailures"]` in th
 **Powertools Kafka Consumer:** For Kafka events with Avro, Protobuf, or JSON Schema payloads, use the Kafka Consumer utility to deserialize records automatically instead of manually parsing byte arrays:
 
 ```python
-from aws_lambda_powertools.utilities.kafka_consumer import KafkaConsumer
-from aws_lambda_powertools.utilities.kafka_consumer.schema_config import SchemaConfig
+from aws_lambda_powertools.utilities.kafka import KafkaConsumer, SchemaConfig
 
 schema_config = SchemaConfig(schema_type="AVRO", schema_registry_url="https://my-registry.example.com")
 consumer = KafkaConsumer(schema_config=schema_config)

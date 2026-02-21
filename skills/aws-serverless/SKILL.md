@@ -88,7 +88,7 @@ Limits that developers commonly hit:
 | Environment variables (aggregate) | 4 KB |
 | `/tmp` ephemeral storage | 512 MB – 10,240 MB |
 | Account concurrent executions (default) | 1,000 (requestable increase) |
-| Burst scaling rate | 500 new executions per 10 seconds |
+| Burst scaling rate | 1,000 new executions per 10 seconds |
 
 Check Service Quotas for your account limits: `aws lambda get-account-settings`
 

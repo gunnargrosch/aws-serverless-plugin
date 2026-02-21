@@ -56,7 +56,7 @@ Every event on the bus has this envelope (added automatically by EventBridge):
 
 - `source` — identifies the publishing service (`com.mycompany.orders`)
 - `detail-type` — identifies the event type (`OrderPlaced`)
-- `detail` — your business payload (up to 256 KB)
+- `detail` — your business payload (up to 1 MB per event entry)
 
 ### SAM Configuration
 
