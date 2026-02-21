@@ -1,10 +1,12 @@
 # AWS Serverless Plugin
 
-A Claude Code plugin for building and deploying serverless applications with AWS Lambda, SAM, CDK, API Gateway, EventBridge, and Step Functions.
+AI-assisted serverless development with AWS Lambda, SAM, CDK, API Gateway, EventBridge, and Step Functions.
 
 ## Overview
 
-This plugin provides AI-assisted serverless development with AWS best practices built-in. It integrates with the [AWS Serverless MCP Server](https://awslabs.github.io/mcp/servers/aws-serverless-mcp-server/) to give you access to the complete serverless development lifecycle.
+This plugin provides comprehensive serverless development guidance with AWS best practices built-in. It integrates with the [AWS Serverless MCP Server](https://awslabs.github.io/mcp/servers/aws-serverless-mcp-server/) to give you access to the complete serverless development lifecycle.
+
+Built as a [Claude Code plugin](https://docs.anthropic.com/en/docs/claude-code/plugins), but the skill content follows the [Agent Skills](https://agentskills.io) open standard and works with any compatible tool — Cursor, VS Code, Gemini CLI, OpenAI Codex, Roo Code, Amp, and [many more](https://agentskills.io/home). See [Using with Other Tools](#using-with-other-tools) below.
 
 ## Features
 
@@ -173,6 +175,36 @@ aws-serverless-plugin/
 ├── README.md                              # This file
 └── LICENSE                                # MIT License
 ```
+
+## Using with Other Tools
+
+The skill content in `skills/aws-serverless/` follows the [Agent Skills](https://agentskills.io) open standard — a portable format for giving AI agents new capabilities, supported by Claude Code, Cursor, VS Code, Gemini CLI, OpenAI Codex, Roo Code, Amp, and [many more](https://agentskills.io/home).
+
+Any tool that supports Agent Skills can use the `skills/aws-serverless/` directory directly. For tools without native support, the content is plain markdown that works as context files or system prompt input.
+
+```bash
+git clone https://github.com/gunnargrosch/aws-serverless-plugin.git
+```
+
+**Cursor** — copy into `.cursor/rules/`:
+
+```bash
+cp -r skills/aws-serverless/ your-project/.cursor/rules/aws-serverless/
+```
+
+**VS Code / Copilot** — copy into `.github/instructions/`:
+
+```bash
+cp -r skills/aws-serverless/ your-project/.github/instructions/aws-serverless/
+```
+
+**Gemini CLI** — copy into `.gemini/instructions/`:
+
+```bash
+cp -r skills/aws-serverless/ your-project/.gemini/instructions/aws-serverless/
+```
+
+> **Note:** The MCP server and hooks are Claude Code specific. Other tools get the skill content (guides, best practices, troubleshooting) but not the MCP server integration or SAM template validation hook.
 
 ## Contributing
 
